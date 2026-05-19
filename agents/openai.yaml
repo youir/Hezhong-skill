@@ -1,0 +1,6 @@
+interface:
+  display_name: "本地酒店热点咨询"
+  short_description: "从本地热点筛选酒店客房与餐饮机会方案"
+  default_prompt: "Use $local-hotel-trend-consultant to turn recent local trends into practical hotel room, restaurant, and marketing recommendations."
+policy:
+  allow_implicit_invocation: true
