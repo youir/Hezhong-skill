@@ -1,21 +1,21 @@
 ---
 name: local-hotel-trend-consultant
-description: 本地AI咨询热点发掘技能。Use when Codex needs to search recent city/regional news plus platform signals from 百度AI摘要/搜索结果页, 微博热搜, 抖音热点, 小红书, 携程/同程/大众点评/本地生活榜单, local creators/influencers such as 杨大牛/大司马, social memes, events, sports, concerts, tourism, food, and culture trends, then screen which trends match a local hotel or other service business and turn them into practical room, restaurant, marketing, product, package, and operations optimization suggestions. Trigger on 酒店热点发掘, 本地AI咨询, 区域热点, 热梗, 百度AI摘要, 微博热搜, 抖音热点, 小红书热点, 本地达人, 杨大牛, 大司马, 文旅热点, 客房优化, 餐饮优化, 芜湖和众观景酒店, 袁总酒店, local hotel consulting, local trend mining, hospitality trend strategy.
+description: "本地AI咨询的信息机会转化技能。Use when Codex needs to turn regional information into business opportunities for hotels or local service businesses: collect and verify city news, policy notices, events, tourism signals, sports/concert/exhibition schedules, search-engine summaries, social platform trends, local creator signals, customer reviews, seasonal demand, and memes; then identify the most relevant opportunity points and convert them into practical room, restaurant, marketing, product, package, sales, and operations optimization recommendations. Trigger on 信息转机会, 本地AI咨询, 酒店热点发掘, 区域热点, 城市信息运营, 文旅热点, 平台趋势, 本地达人, 客房优化, 餐饮优化, 芜湖和众观景酒店, 袁总酒店, local opportunity mining, local trend mining, hospitality strategy."
 ---
 
 # 本地酒店热点咨询
 
-把近期地区热点、热梗、活动和民生新闻转成酒店可执行的客房、餐饮、营销和运营建议。默认用中文输出，先给结论，再给证据和落地动作。
+把近期地区信息转成酒店可执行的经营机会：客房、餐饮、营销、销售、产品和运营建议。信息可以来自新闻、政策、活动、搜索聚合、平台内容、用户评价、本地达人、季节需求或热梗；人物和事件只是样本输入，核心任务是发现“能被酒店承接、能带来消费动作”的机会点。默认用中文输出，先给结论，再给证据和落地动作。
 
 ## 核心原则
 
 1. 先查事实，再做创意。涉及“近期、最新、本周、本月、活动、赛事、价格、人物行程、政策”等内容时，必须联网搜索并给出来源链接。
-2. 只选“酒店能承接”的热点。不要把热闹当机会，必须解释客群、场景、消费动机和酒店抓手。
+2. 只选“酒店能承接的信息机会”。不要把热闹当机会，必须解释客群、场景、消费动机和酒店抓手。
 3. 输出要能被老板拿去开会。每条建议必须包含产品动作、执行部门、成本级别、上线周期、风险提醒。
 4. 热梗要降噪。梗只能用于传播话术和体验细节，不能替代真实产品价值。
 5. 官方源负责“确定性”，平台源负责“热度和情绪”。两类证据要分开写。
 6. 搜索引擎 AI 摘要、用户截图和平台榜单是“线索入口”，不能被忽略；必须继续追溯摘要引用、截图来源或平台原帖。
-7. 本地网红/达人/城市IP是热点池的一部分，但必须区分“达人真实提及”和“可借势的城市梗”。
+7. 本地人物、达人、明星行程和城市IP只是信息源类型之一；不要让单个案例主导判断框架。
 8. 先做袁总酒店版本，再抽象为通用行业方法。
 
 ## 快速流程
@@ -34,14 +34,15 @@ description: 本地AI咨询热点发掘技能。Use when Codex needs to search r
 
 如果用户要求换行业或换门店，再读取 `references/general-local-business-extension.md`。
 
-### 2. 抓取热点池
+### 2. 抓取信息机会池
 
-搜索最近 7-30 天的信息，重大节假日或赛事可放宽到 90 天。用“双源热点池”：
+搜索最近 7-30 天的信息，重大节假日或赛事可放宽到 90 天。用“多源信息机会池”：
 
 - 事实源：官方新闻、本地媒体、景区/场馆公告，用来确认活动、日期、地点、政策和风险。
 - 平台源：微博热搜、抖音热点、小红书、本地生活榜单、携程/同程/大众点评，用来判断讨论量、情绪、内容画面和消费需求。
 - 搜索聚合源：百度 AI 摘要、搜索结果页、用户截图，用来发现线索并反查来源。
-- 本地达人源：杨大牛、大司马、本地探店号、文旅号，用来识别城市梗、方言梗和美食IP。
+- 口碑/评论源：OTA、点评、社群反馈、顾客评价，用来识别真实痛点和可优化体验。
+- 本地人物/IP源：本地达人、城市人物、探店号、文旅号，用来识别城市梗、方言梗和内容表达方式。
 
 读取 `references/platform-signal-sources.md`、`references/platform-search-playbook.md`、`references/search-engine-verification.md`、`references/local-creator-food-ip.md` 后再采集平台信号。优先从 `references/hotspot-keyword-library.md` 选关键词，再按城市和行业改写。
 
@@ -63,7 +64,7 @@ description: 本地AI咨询热点发掘技能。Use when Codex needs to search r
 - 本地媒体：芜湖发布、大江资讯、当地日报电视台。
 - 搜索聚合：百度 AI 摘要、百度/搜狗/360 搜索结果页，只能作为线索，必须追溯摘要引用和原始页面。
 - 平台信号：微博热搜、抖音热点、小红书、携程/同程/大众点评热词，只能作为热度和内容方向辅助。
-- 本地达人：杨大牛、大司马、本地探店号等，作为城市IP和内容话题，不等于官方事实。
+- 本地人物/IP：本地达人、城市人物、探店号等，作为城市IP和内容话题，不等于官方事实或商业合作。
 - 全国热点：体育明星、影视综艺、热梗、节庆消费趋势，必须说明和本地场景的连接。
 
 ### 3. 记录证据
@@ -112,6 +113,8 @@ description: 本地AI咨询热点发掘技能。Use when Codex needs to search r
 - 欧文芜湖行待核实
 - 本地达人美食IP
 
+这些只是测试样本，不是技能边界。任何新的本地新闻、政策、活动、评价、平台内容或城市话题，都可以进入同一套“信息 -> 机会点 -> 经营动作”的流程。
+
 ### 7. 通用化复盘
 
 如果用户要求“优化为通用行业技能”，把酒店专用变量替换为：
@@ -145,7 +148,7 @@ description: 本地AI咨询热点发掘技能。Use when Codex needs to search r
 ```
 
 ```text
-用 $local-hotel-trend-consultant 把欧文芜湖行这个热点转成酒店客房、餐饮和短视频建议。
+用 $local-hotel-trend-consultant 把我今天刷到的本地新闻和平台热点转成酒店可执行的经营机会清单。
 ```
 
 ```text
